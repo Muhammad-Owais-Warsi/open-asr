@@ -6,13 +6,6 @@ https://github.com/user-attachments/assets/02682d8b-dccf-4710-88f7-1dae095a87c1
 
 *The demo uses an AI-generated voice, and waiting time is cut.*
 
-## Requirements
-
-- Windows
-- [OpenCode](https://opencode.ai) (tested with 1.19.6)
-- [Git](https://git-scm.com) and a microphone
-- Optional: [Browse](https://github.com/anomalyco/browse), to let the agent use your browser
-
 ## Install
 
 Run `opencode` in your home folder and paste this prompt:
@@ -59,6 +52,14 @@ Don't change anything else on my computer.
 4. Restart OpenCode.
 
 </details>
+
+## Requirements
+
+- Windows
+- [OpenCode](https://opencode.ai) (tested with 1.19.6)
+- [Git](https://git-scm.com) and a microphone
+- Optional: [Browse](https://github.com/anomalyco/browse), to let the agent use your browser
+
 
 ## Usage
 
