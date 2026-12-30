@@ -1,0 +1,8 @@
+{
+  "name": "open-asr",
+  "version": "0.1.0",
+  "description": "A mic button for OpenCode: talk to your terminal, and it uses your browser",
+  "private": true,
+  "type": "module",
+  "license": "MIT"
+}
