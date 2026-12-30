@@ -1,10 +1,14 @@
-# Open ASR for OpenCode
+# OpenASR
 
-A mic button for your terminal. Click it, say what you want, and [OpenCode](https://opencode.ai) does it, including in your real browser.
-
+TinyASR + Opencode = OpenASR
 > "Open tldraw and draw a really cute cat."
 
 Built for fun, so expect rough edges. **Windows only for now.**
+
+
+
+https://github.com/user-attachments/assets/02682d8b-dccf-4710-88f7-1dae095a87c1
+
 
 ## How it works
 
