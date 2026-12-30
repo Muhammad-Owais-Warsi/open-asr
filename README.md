@@ -1,5 +1,7 @@
 # OpenASR
 
+*Opencode + TinyASR = OpenASR*
+
 Local voice input for [OpenCode](https://opencode.ai), powered by [TinyASR](https://github.com/dkaraush/tinyasr).
 
 https://github.com/user-attachments/assets/02682d8b-dccf-4710-88f7-1dae095a87c1
