@@ -1,6 +1,6 @@
 # OpenASR
 
-Voice input for [OpenCode](https://opencode.ai). Speech is transcribed locally with [TinyASR](https://github.com/dkaraush/tinyasr) and sent to the agent as a prompt. With [Browse](https://github.com/anomalyco/browse) installed, the agent can also work in your browser.
+Local voice input for [OpenCode](https://opencode.ai), powered by [TinyASR](https://github.com/dkaraush/tinyasr).
 
 https://github.com/user-attachments/assets/02682d8b-dccf-4710-88f7-1dae095a87c1
 
@@ -11,6 +11,7 @@ https://github.com/user-attachments/assets/02682d8b-dccf-4710-88f7-1dae095a87c1
 - Windows
 - [OpenCode](https://opencode.ai) (tested with 1.19.6)
 - [Git](https://git-scm.com) and a microphone
+- Optional: [Browse](https://github.com/anomalyco/browse), to let the agent use your browser
 
 ## Install
 

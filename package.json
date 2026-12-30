@@ -1,7 +1,7 @@
 {
   "name": "openasr",
   "version": "0.1.0",
-  "description": "Voice input for OpenCode. Speech is transcribed locally with TinyASR and sent to the agent as a prompt.",
+  "description": "Local voice input for OpenCode, powered by TinyASR.",
   "private": true,
   "type": "module",
   "license": "MIT"
