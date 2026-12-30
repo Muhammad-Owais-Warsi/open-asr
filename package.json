@@ -1,7 +1,7 @@
 {
-  "name": "open-asr",
+  "name": "openasr",
   "version": "0.1.0",
-  "description": "A mic button for OpenCode: talk to your terminal, and it uses your browser",
+  "description": "Voice input for OpenCode. Speech is transcribed locally with TinyASR and sent to the agent as a prompt.",
   "private": true,
   "type": "module",
   "license": "MIT"

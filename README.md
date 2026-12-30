@@ -1,35 +1,27 @@
 # OpenASR
 
-TinyASR + Opencode = OpenASR
-> "Open tldraw and draw a really cute cat."
-
-Built for fun, so expect rough edges. **Windows only for now.**
-
-
+Voice input for [OpenCode](https://opencode.ai). Speech is transcribed locally with [TinyASR](https://github.com/dkaraush/tinyasr) and sent to the agent as a prompt. With [Browse](https://github.com/anomalyco/browse) installed, the agent can also work in your browser.
 
 https://github.com/user-attachments/assets/02682d8b-dccf-4710-88f7-1dae095a87c1
 
+*The demo uses an AI-generated voice, and waiting time is cut.*
 
-## How it works
+## Requirements
 
-1. [TinyASR](https://github.com/dkaraush/tinyasr) turns your voice into text on your own computer. Your audio is never uploaded.
-2. The text goes into OpenCode's normal prompt, so it can do anything typing can, with any model.
-3. For web tasks, the agent uses your browser through [OpenCode Browse](https://github.com/anomalyco/browse), and the tab it is working in comes to the front so you can watch.
+- Windows
+- [OpenCode](https://opencode.ai) (tested with 1.19.6)
+- [Git](https://git-scm.com) and a microphone
 
-The text of what you say goes to whichever model you use in OpenCode, just as if you had typed it.
+## Install
 
-You need Windows, [git](https://git-scm.com), [OpenCode](https://opencode.ai) (tested with 1.19.6) and a microphone.
-
-## Set up with one prompt
-
-Open `opencode` in your home folder, paste this, and it does the setup for you:
+Run `opencode` in your home folder and paste this prompt:
 
 ```text
-Set up "Open ASR", a mic button for OpenCode, on this computer. Go step by step, and stop and tell me if something fails.
+Set up OpenASR, a voice input plugin for OpenCode, on this computer. Go step by step, and stop and tell me if something fails.
 
 1. Check that this is Windows and that git is installed. If not, stop and tell me what is missing.
-2. Clone https://github.com/Muhammad-Owais-Warsi/open-asr into a folder called open-asr in my home folder. If that folder already exists, don't delete or overwrite it; ask me first.
-3. Check that open-asr/opencode-voice/tui.tsx and open-asr/opencode-voice/vendor/en-ru-uk.tzf.gz exist.
+2. Clone https://github.com/Muhammad-Owais-Warsi/OpenASR into a folder called OpenASR in my home folder. If that folder already exists, don't delete or overwrite it; ask me first.
+3. Check that OpenASR/opencode-voice/tui.tsx and OpenASR/opencode-voice/vendor/en-ru-uk.tzf.gz exist.
 4. Open .config/opencode/tui.json in my home folder. If it doesn't exist, create it with "$schema": "https://opencode.ai/tui.json". Add the full path of opencode-voice/tui.tsx to its "plugin" list, using forward slashes. Keep every other setting and plugin that is already there, and don't add it twice.
 5. Read the file back and check that it is valid JSON and that the path in it exists.
 6. Ask me if I also want it to use my browser. Only if I say yes: check whether "browse" is already installed. If it isn't, tell me to run this myself in PowerShell and follow its steps to connect my browser:
@@ -39,63 +31,47 @@ Set up "Open ASR", a mic button for OpenCode, on this computer. Go step by step,
 Don't change anything else on my computer.
 ```
 
-Then restart OpenCode and click **○ Mic**.
+<details>
+<summary>Install manually</summary>
 
-## Set up by hand
-
-1. Download this project:
+1. Clone the repository:
 
    ```powershell
-   git clone https://github.com/Muhammad-Owais-Warsi/open-asr
+   git clone https://github.com/Muhammad-Owais-Warsi/OpenASR
    ```
 
-2. Add the plugin to `~/.config/opencode/tui.json`, using the full path on your computer:
+2. Add the plugin to `~/.config/opencode/tui.json` with its full path:
 
    ```json
    {
      "$schema": "https://opencode.ai/tui.json",
-     "plugin": ["C:/path/to/open-asr/opencode-voice/tui.tsx"]
+     "plugin": ["C:/path/to/OpenASR/opencode-voice/tui.tsx"]
    }
    ```
 
-3. Optional, for browser tasks: install Browse and follow its steps to connect your browser.
+3. For browser tasks, install Browse and connect your browser:
 
    ```powershell
    irm https://opencode.ai/browse/install.ps1 | iex
    ```
 
-4. Start `opencode` and click **○ Mic** next to the prompt.
+4. Restart OpenCode.
 
-There is nothing to build and no other packages to install.
+</details>
 
-## Use it
+## Usage
 
-- **Talk normally.** Each sentence is sent when you pause.
-- **Change your mind.** Say something new while it is working.
-- **Say "stop"** to stop the current task, or click **■ Stop**.
-- **Click the mic again** to turn it off.
+- Click **○ Mic** next to the prompt to start or stop listening.
+- Each sentence is sent when you pause. Speak again to change the task.
+- Say "stop" or click **■ Stop** to cancel the current task.
 
-## Good to know
+## Notes
 
-- Sentences are sent without asking you first. Keep OpenCode's permission prompts on for anything risky, and turn the mic off when you are talking to someone else.
-- Live words can be wrong for a moment while you are still speaking. The finished sentence is what gets sent.
-- It listens for English. The included model also covers Russian and Ukrainian; the language is set in `ear.ts`.
-- The first time you turn the mic on, the plugin restarts Browse's background relay with `OPENCODE_BROWSER_ALLOW_FOREGROUND=1`, so it can bring tabs to the front.
+- Audio stays on your computer. The transcribed text goes to the model you use in OpenCode.
+- Sentences are sent without confirmation, so keep OpenCode's permission prompts on.
+- Speech recognition is set to English.
+- Turning the mic on restarts the Browse relay with `OPENCODE_BROWSER_ALLOW_FOREGROUND=1`, so the agent's tab can come to the front.
 
-## Files
+## License
 
-| File | What it does |
-| --- | --- |
-| `opencode-voice/tui.tsx` | The mic button, the live words, sending and stopping |
-| `opencode-voice/ear.ts` | Microphone and speech recognition, in a separate process |
-| `opencode-voice/words.js` | What counts as "stop" and what is just noise |
-| `opencode-voice/browse.ts` | Brings the agent's browser tab to the front |
-| `opencode-voice/vendor/` | TinyASR, its speech model and Silero VAD |
-
-To test without a microphone, set `VOICE_TEST_WAV` to a 16 kHz mono 16-bit WAV file before starting OpenCode.
-
-## Licence
-
-This project's code is [MIT](LICENSE). The files in `vendor/` keep their own licences: TinyASR and its model are Apache-2.0, and Silero VAD is MIT. See [SOURCE.txt](opencode-voice/vendor/SOURCE.txt).
-
-This is an independent project, not affiliated with OpenCode, TinyASR or tldraw.
+[MIT](LICENSE). Bundled TinyASR and Silero VAD files keep [their own licenses](opencode-voice/vendor/SOURCE.txt). OpenASR is an independent project, not affiliated with OpenCode.
