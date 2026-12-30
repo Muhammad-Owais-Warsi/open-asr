@@ -13,8 +13,8 @@ Run `opencode` in your home folder and paste this prompt:
 Set up OpenASR, a voice input plugin for OpenCode, on this computer. Go step by step, and stop and tell me if something fails.
 
 1. Check that this is Windows and that git is installed. If not, stop and tell me what is missing.
-2. Clone https://github.com/Muhammad-Owais-Warsi/OpenASR into a folder called OpenASR in my home folder. If that folder already exists, don't delete or overwrite it; ask me first.
-3. Check that OpenASR/opencode-voice/tui.tsx and OpenASR/opencode-voice/vendor/en-ru-uk.tzf.gz exist.
+2. Clone https://github.com/Muhammad-Owais-Warsi/open-asr into a folder called open-asr in my home folder. If that folder already exists, don't delete or overwrite it; ask me first.
+3. Check that open-asr/opencode-voice/tui.tsx and open-asr/opencode-voice/vendor/en-ru-uk.tzf.gz exist.
 4. Open .config/opencode/tui.json in my home folder. If it doesn't exist, create it with "$schema": "https://opencode.ai/tui.json". Add the full path of opencode-voice/tui.tsx to its "plugin" list, using forward slashes. Keep every other setting and plugin that is already there, and don't add it twice.
 5. Read the file back and check that it is valid JSON and that the path in it exists.
 6. Ask me if I also want it to use my browser. Only if I say yes: check whether "browse" is already installed. If it isn't, tell me to run this myself in PowerShell and follow its steps to connect my browser:
@@ -30,7 +30,7 @@ Don't change anything else on my computer.
 1. Clone the repository:
 
    ```powershell
-   git clone https://github.com/Muhammad-Owais-Warsi/OpenASR
+   git clone https://github.com/Muhammad-Owais-Warsi/open-asr
    ```
 
 2. Add the plugin to `~/.config/opencode/tui.json` with its full path:
@@ -38,7 +38,7 @@ Don't change anything else on my computer.
    ```json
    {
      "$schema": "https://opencode.ai/tui.json",
-     "plugin": ["C:/path/to/OpenASR/opencode-voice/tui.tsx"]
+     "plugin": ["C:/path/to/open-asr/opencode-voice/tui.tsx"]
    }
    ```
 

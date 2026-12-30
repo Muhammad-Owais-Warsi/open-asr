@@ -1,5 +1,5 @@
 {
-  "name": "openasr",
+  "name": "open-asr",
   "version": "0.1.0",
   "description": "Local voice input for OpenCode, powered by TinyASR.",
   "private": true,
