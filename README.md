@@ -4,7 +4,6 @@ Local voice input for [OpenCode](https://opencode.ai), powered by [TinyASR](http
 
 https://github.com/user-attachments/assets/02682d8b-dccf-4710-88f7-1dae095a87c1
 
-*The demo uses an AI-generated voice, and waiting time is cut.*
 
 ## Install
 
